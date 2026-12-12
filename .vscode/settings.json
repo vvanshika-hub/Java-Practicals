@@ -1,0 +1,8 @@
+{
+    "java.project.sourcePaths": [
+        "01-threads", "02-jdbc", "03-statements", "04-crud", "05-lambdas",
+        "06-streams", "07-generics", "08-file-streams", "09-csv", "10-food-dispatcher"
+    ],
+    "java.project.outputPath": "bin",
+    "java.project.referencedLibraries": ["lib/*.jar"]
+}
