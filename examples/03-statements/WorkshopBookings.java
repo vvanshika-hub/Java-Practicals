@@ -1,5 +1,4 @@
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -7,9 +6,9 @@ import java.sql.Statement;
 
 public class WorkshopBookings {
     public static void main(String[] args) throws SQLException {
-        try (Connection db = DriverManager.getConnection("jdbc:h2:mem:workshop");
+        try (Connection db = LabDb.open();
              Statement sql = db.createStatement()) {
-            sql.executeUpdate("CREATE TABLE booking (id INT PRIMARY KEY, "
+            sql.executeUpdate("CREATE TEMPORARY TABLE booking (id INT PRIMARY KEY, "
                     + "participant VARCHAR(60), seats INT CHECK (seats > 0))");
 
             String insert = "INSERT INTO booking (id, participant, seats) VALUES (?, ?, ?)";

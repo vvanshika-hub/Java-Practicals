@@ -1,61 +1,60 @@
-# Java practicals
+# Java practicals 01–20
 
-Nine independent exercises and one guided project for lectures 32–60. Each folder has its own runnable program. The last three lecture pairs cover successive stages of the same project.
+The [20 numbered practicals](practicals/) each have their own Java file and `main()` method. All 20 save a short result in MySQL through [LabDb.java](support/LabDb.java). Practicals 10-16 also use MySQL for the exercises themselves.
 
-| Lectures | Program | What to check when you run it |
-| --- | --- | --- |
-| 32–33 | [Order counter](01-threads/OrderCounter.java) | A cook and a server share one slot. Each order is served before the next one is added. |
-| 34–36 | [College database](02-jdbc/CollegeDatabase.java) | Check the JDBC driver and URL, then join students and courses using a foreign key. |
-| 37–39 | [Workshop bookings](03-statements/WorkshopBookings.java) | Compare a fixed statement with a parameterised query. Look up Sam D'Souza without editing the SQL. |
-| 40–42 | [Library books](04-crud/LibraryBooks.java) | Insert two books, map each result row to a Book, update one and delete the other. |
-| 43–44 | [Fee calculator](05-lambdas/FeeCalculator.java) | Use a functional interface, lambdas and a method reference to calculate three fees. |
-| 45–46 | [Score report](06-streams/ScoreReport.java) | Filter and rank distinct passing scores. The late entry of 92 appears because the stream is evaluated at collection time. |
-| 47–48 | [Bookshelf](07-generics/BookShelf.java) | Store titles and IDs separately. Copy titles into a wider type using bounded wildcards. |
-| 49–51 | [File copy](08-file-streams/FileCopy.java) | Write stock as text, copy the bytes and use a StreamTokenizer to total 25 units. |
-| 52–54 | [Marks register](09-csv/MarksRegister.java) | Validate rows, store marks in a TreeMap and export a sorted pass/fail list. |
-| 55–60 | [Smart Restaurant Food Dispatcher](10-food-dispatcher/) | Take orders, route them to two counters, save the queues and check totals after restarting. |
+## Run in VS Code on Windows
 
-## Run in VS Code
+1. Install JDK 17 or later and start MySQL Server.
+2. Open the repository folder in VS Code. Create a `lib` folder at the root and save [MySQL Connector/J from Maven Central](https://repo.maven.apache.org/maven2/com/mysql/mysql-connector-j/9.7.0/mysql-connector-j-9.7.0.jar) as `lib/mysql-connector-j-9.7.0.jar`.
+3. The default connection uses `root` at `localhost:3306`. The account needs permission to create and use the `java_practicals` database and its tables. To use another account, set `MYSQL_USER`. Enter your MySQL password at the terminal prompt or set `MYSQL_PASSWORD` locally. Keep credentials out of source files.
+4. Open a PowerShell terminal at the repository root. Run one practical by number or run all 20.
 
-Open the whole repository in VS Code with a JDK (11 or later) and the Java Extension Pack. Open any linked Java file and click **Run** above its main method. Each example supplies sample data except the dispatcher's interactive menu.
-
-Only folders 02, 03 and 04 need a JDBC driver. Create a `lib` folder at the repository root and put [h2-2.3.232.jar from Maven Central](https://repo.maven.apache.org/maven2/com/h2database/h2/2.3.232/h2-2.3.232.jar) inside it. VS Code reads the JAR from that folder. The driver connects each program to its own in-memory H2 database, which closes when the program finishes. No server or password is needed.
-
-## Run from a terminal
-
-From the repository root, for example, run the stream exercise with
-
-```sh
-javac 06-streams/ScoreReport.java
-java -cp 06-streams ScoreReport
+```powershell
+.\run.ps1 7
+.\run.ps1 all
 ```
 
-For a JDBC exercise on Windows, include the JAR when running the program.
+You can also open a numbered file in VS Code with the Java Extension Pack and click **Run** above `main()`. Practicals 11 and 13 accept keyboard input when run individually. The full run passes `--demo` to both so they use sample data. Practical 13 keeps interactive entries in `p13_students` and uses a temporary table during the demo.
 
-```sh
-javac 03-statements/WorkshopBookings.java
-java -cp "03-statements;lib/*" WorkshopBookings
+## Practical index
+
+| File | Exercise |
+| --- | --- |
+| [01](practicals/Practical01.java) | Search, edit, remove and sort student records using a list, map and set. |
+| [02](practicals/Practical02.java) | Compare a Thread subclass with a Runnable task. |
+| [03](practicals/Practical03.java) | Use sleep, join and interrupt to cancel a payment reminder. |
+| [04](practicals/Practical04.java) | Check thread states, priority and daemon status. |
+| [05](practicals/Practical05.java) | Protect a shared counter with a synchronized method. |
+| [06](practicals/Practical06.java) | Use a synchronized block to keep each print job together. |
+| [07](practicals/Practical07.java) | Coordinate a cook and a server with a bounded order queue. |
+| [08](practicals/Practical08.java) | Process tickets with a fixed thread pool. |
+| [09](practicals/Practical09.java) | Collect task results with Future and schedule a delayed task. |
+| [10](practicals/Practical10.java) | Connect with JDBC and join student and course records. |
+| [11](practicals/Practical11.java) | Enter a student, update marks, display records and delete a row. |
+| [12](practicals/Practical12.java) | Bind values to prepared statements for insert, update and search. |
+| [13](practicals/Practical13.java) | Manage student records through an interactive menu. |
+| [14](practicals/Practical14.java) | Read ResultSet rows into a list of Java objects. |
+| [15](practicals/Practical15.java) | Inspect the MySQL driver and result column names and types. |
+| [16](practicals/Practical16.java) | Commit a transfer and roll back a failed transfer. |
+| [17](practicals/Practical17.java) | Sort employees and filter salaries using lambdas and functional interfaces. |
+| [18](practicals/Practical18.java) | Rank scores with streams and compare reduce with a loop. |
+| [19](practicals/Practical19.java) | Group students by department, separate pass and fail lists and summarise marks. |
+| [20](practicals/Practical20.java) | Use generics, validate CSV records, update one student and export the results. |
+
+## Check the results
+
+In MySQL Workbench, run this query to see the most recent results.
+
+```sql
+SELECT practical_no, summary, run_at
+FROM java_practicals.practical_results
+ORDER BY run_id DESC
+LIMIT 20;
 ```
 
-On macOS or Linux use `"03-statements:lib/*"` for the classpath.
+- **16** transfers Rs. 500 between two sample accounts. The next transfer fails because account 99 is missing. Both balances should stay at 4500 and 3500 after the rollback.
+- **20** skips an invalid row and updates student 2 from 92 to 95. The program prints the path to `updated_students.csv` in a new temporary folder.
 
-The marks register accepts a simple CSV with the header `roll,marks` and two integer fields per row. A score of 40 passes. The first valid entry for each positive roll number is kept. To try your own data, pass an existing input file and a new output filename. With no arguments the program makes a small example in a temporary folder.
+## Earlier examples
 
-```sh
-javac 09-csv/MarksRegister.java
-java -cp 09-csv MarksRegister
-java -cp 09-csv MarksRegister marks.csv results.csv
-```
-
-## Guided project
-
-The [project notes](10-food-dispatcher/README.md) cover planning, the order model, CSV storage, testing and viva questions. The following commands run a short demo and the automated tests without changing saved orders.
-
-```sh
-cd 10-food-dispatcher
-javac FoodDispatcher.java DispatcherTest.java
-java FoodDispatcher --demo
-java DispatcherTest
-```
-
-The demo finishes with three orders, one served and two waiting. Run `java FoodDispatcher` in the same folder to take orders yourself.
+The [original examples](examples/) include the [Smart Restaurant Food Dispatcher](examples/10-food-dispatcher/). The college database, workshop bookings and library books examples now use MySQL too.

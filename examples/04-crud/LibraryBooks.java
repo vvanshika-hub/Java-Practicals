@@ -1,5 +1,4 @@
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -59,9 +58,9 @@ public class LibraryBooks {
     }
 
     public static void main(String[] args) throws SQLException {
-        try (Connection db = DriverManager.getConnection("jdbc:h2:mem:library")) {
+        try (Connection db = LabDb.open()) {
             try (Statement sql = db.createStatement()) {
-                sql.executeUpdate("CREATE TABLE book (id INT PRIMARY KEY, title VARCHAR(80) NOT NULL,"
+                sql.executeUpdate("CREATE TEMPORARY TABLE book (id INT PRIMARY KEY, title VARCHAR(80) NOT NULL,"
                         + " copies INT NOT NULL CHECK (copies >= 0))");
             }
             add(db, new Book(11, "Malgudi Days", 4));

@@ -1,8 +1,12 @@
 {
     "java.project.sourcePaths": [
-        "01-threads", "02-jdbc", "03-statements", "04-crud", "05-lambdas",
-        "06-streams", "07-generics", "08-file-streams", "09-csv", "10-food-dispatcher"
+        "practicals", "support",
+        "examples/01-threads", "examples/02-jdbc", "examples/03-statements",
+        "examples/04-crud", "examples/05-lambdas", "examples/06-streams",
+        "examples/07-generics", "examples/08-file-streams", "examples/09-csv",
+        "examples/10-food-dispatcher"
     ],
     "java.project.outputPath": "bin",
-    "java.project.referencedLibraries": ["lib/*.jar"]
+    "java.project.referencedLibraries": ["lib/mysql-connector-j-*.jar"],
+    "java.debug.settings.console": "integratedTerminal"
 }
